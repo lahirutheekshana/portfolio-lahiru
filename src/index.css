@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+  }
+  /* focus-visible for keyboard users */
+ :focus-visible {
+  outline: 2px solid #3B82F6; /* matches your `primary` color */
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+  
+  body {
+    @apply bg-dark-300 text-gray-100;
+  }
+}
+
+@layer components {
+  .glass-dark {
+    /* Avoid using slash-based opacity within @apply (not supported). */
+    background-color: rgba(17,24,39,0.7); /* dark-200 @ 70% */
+    @apply backdrop-blur-lg;
+    border: 1px solid rgba(31,41,55,0.5); /* border-gray-800 @ 50% */
+  }
+  
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-24 py-16 md:py-24;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold mb-4 text-white;
+  }
+  
+  .section-subtitle {
+    @apply text-lg text-gray-400 mb-12 max-w-3xl;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-medium transition-all duration-300 hover:scale-105 active:scale-95;
+  }
+  .btn-primary:hover {
+    /* Colored shadow equivalent of `hover:shadow-primary/20` */
+    box-shadow: 0 10px 15px -3px rgba(59,130,246,0.2);
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg border border-gray-700 text-gray-300 font-medium
+           hover:border-primary hover:text-primary transition-all duration-300
+           hover:scale-105 active:scale-95;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+  .card-hover:hover {
+    box-shadow: 0 25px 50px -12px rgba(59,130,246,0.1);
+  }
+}
